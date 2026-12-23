@@ -5,107 +5,160 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Política de Privacidade - Consulta Auxílio Financeiro</title>
+  <base target="_top">
+  <style>
+    :root {
+      color-scheme: light;
+      --blue: #174a78;
+      --ink: #24313d;
+      --muted: #5d6b78;
+      --line: #dce3e9;
+      --bg: #f4f7fa;
+    }
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; }
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.65 Arial, Helvetica, sans-serif;
+    }
+    main { max-width: 960px; margin: 0 auto; }
+    article {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 32px;
+      box-shadow: 0 8px 28px rgba(20,45,70,.06);
+    }
+    h1, h2 { color: var(--blue); line-height: 1.25; }
+    h1 { font-size: 2rem; margin: 0 0 8px; }
+    h2 { font-size: 1.25rem; margin: 32px 0 10px; }
+    p, li { margin-top: 8px; }
+    .subtitle, .meta { color: var(--muted); }
+    .notice {
+      background: #f1f6fb;
+      border-left: 4px solid var(--blue);
+      padding: 14px 18px;
+      margin: 22px 0;
+    }
+    a { color: #145b91; }
+    code {
+      overflow-wrap: anywhere;
+      background: #f2f4f6;
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+    footer { color: var(--muted); font-size: .9rem; margin-top: 28px; }
+    @media (max-width: 600px) {
+      body { padding: 12px 8px; }
+      article { padding: 22px 18px; }
+      h1 { font-size: 1.7rem; }
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      article { border: 0; box-shadow: none; padding: 0; }
+    }
+  </style>
 </head>
 <body>
+<main>
+<article>
+  <header>
+    <p class="meta">PROPPI/UFF · Sistema de consulta</p>
+    <h1>Política de Privacidade</h1>
+    <p class="subtitle">Consulta de situação de auxílio financeiro ao estudante e ao pesquisador</p>
+    <p class="meta"><strong>Última atualização:</strong> 23 de dezembro de 2026</p>
+  </header>
 
-<h1>Política de Privacidade</h1>
+  <div class="notice">
+    Esta Política explica como os dados pessoais são utilizados quando você acessa o sistema web de consulta de auxílio financeiro associado à Pró-Reitoria de Pesquisa, Pós-Graduação e Inovação da Universidade Federal Fluminense (PROPPI/UFF).
+  </div>
 
-<p>
-  Esta Política de Privacidade apresenta como o aplicativo
-  <strong>Consulta Auxílio Financeiro – PROPPI/UFF</strong>,
-  desenvolvido para a Universidade Federal Fluminense (UFF),
-  trata os dados pessoais dos usuários.
-</p>
+  <h2>1. Quem é responsável pelo tratamento</h2>
+  <p>O sistema é disponibilizado para consulta de informações administrativas relacionadas a solicitações de auxílio financeiro vinculadas à PROPPI/UFF. O tratamento institucional dos dados deve ser realizado sob a responsabilidade da Universidade Federal Fluminense (UFF), por meio das unidades competentes.</p>
+  <p>O desenvolvimento do código-fonte contém atribuição a Renata Veras Venturim. Essa atribuição identifica a autoria do software e, por si só, não significa que a autora seja a controladora dos dados pessoais tratados no âmbito institucional.</p>
+  <p>Para dúvidas operacionais sobre consultas, o código do aplicativo informa o endereço <a href="mailto:compras.proppi@id.uff.br" target="_top">compras.proppi@id.uff.br</a>. Esse canal não deve ser interpretado automaticamente como canal oficial do Encarregado pelo Tratamento de Dados Pessoais da UFF. Para exercer direitos previstos na LGPD, utilize também os canais institucionais oficiais da UFF destinados à proteção de dados pessoais.</p>
 
-<h2>1. Responsável pelo aplicativo</h2>
+  <h2>2. Quais dados são tratados</h2>
+  <p>De acordo com a implementação examinada, o sistema utiliza e pode apresentar os seguintes dados, quando existentes na planilha institucional:</p>
+  <ul>
+    <li><strong>Identificação e autenticação:</strong> endereço de e-mail da Conta Google utilizada na sessão.</li>
+    <li><strong>Identificação do beneficiário:</strong> nome do aluno ou pesquisador.</li>
+    <li><strong>Dados administrativos:</strong> número do processo SEI e situação/status da solicitação.</li>
+    <li><strong>Dados financeiros:</strong> valores de diárias, passagens, taxa de inscrição, valor total e número da ordem bancária.</li>
+    <li><strong>Datas:</strong> data da solicitação e data do pagamento, quando registradas.</li>
+    <li><strong>Dados de vínculo:</strong> e-mail do aluno e e-mail da coordenação/curso, utilizados para localizar os registros relacionados.</li>
+  </ul>
+  <p>O sistema não solicita diretamente CPF, telefone, endereço residencial, dados bancários completos, documentos pessoais ou senha Google. Isso não significa que tais informações não possam existir em outros sistemas ou documentos institucionais fora desta aplicação.</p>
 
-<p>
-  O aplicativo é destinado ao atendimento de consultas relacionadas
-  aos processos de solicitação de auxílio financeiro no âmbito da
-  Pró-Reitoria de Pesquisa, Pós-Graduação e Inovação (PROPPI) da UFF.
-</p>
+  <h2>3. Como os dados são obtidos</h2>
+  <p>O e-mail é obtido a partir da sessão autenticada do Google, por meio do serviço de identidade disponibilizado ao Google Apps Script. O sistema não recebe nem armazena a senha da Conta Google.</p>
+  <p>As informações exibidas são consultadas em uma planilha Google Sheets institucional, na guia identificada no código como <code>CONTROLE</code>. O endereço da planilha é configurado nas propriedades do projeto Apps Script.</p>
+  <p>O aplicativo não oferece, no código examinado, formulário para que o usuário cadastre ou altere diretamente os dados financeiros apresentados. Correções devem ser solicitadas à unidade institucional responsável pela base.</p>
 
-<p>
-  Para dúvidas e solicitações relacionadas à privacidade, o usuário
-  pode entrar em contato pelo endereço:
-  <a href="mailto:compras.proppi@id.uff.br">
-    compras.proppi@id.uff.br
-  </a>.
-</p>
+  <h2>4. Finalidades e utilização</h2>
+  <p>Os dados são utilizados para:</p>
+  <ul>
+    <li>identificar a Conta Google associada à consulta;</li>
+    <li>localizar solicitações vinculadas ao e-mail do aluno ou ao e-mail da coordenação/curso;</li>
+    <li>apresentar o andamento administrativo e financeiro do auxílio;</li>
+    <li>informar dados como valores, processo SEI, ordem bancária e datas, quando disponíveis;</li>
+    <li>limitar a frequência de consultas e proteger a disponibilidade do serviço;</li>
+    <li>fornecer respostas informativas predefinidas sobre procedimentos de solicitação e prestação de contas.</li>
+  </ul>
 
-<h2>2. Dados tratados</h2>
+  <h2>5. Regras de visualização e acesso</h2>
+  <p>O sistema utiliza o e-mail da Conta Google identificada na sessão como critério de pesquisa. São retornados os registros em que esse endereço corresponda ao campo de e-mail do aluno ou ao campo de e-mail do curso/coordenação.</p>
+  <p>Quando a correspondência ocorre pelo e-mail do aluno, a consulta se destina aos registros vinculados àquele endereço. Quando ocorre pelo e-mail do curso/coordenação, podem ser retornados vários registros associados àquele endereço. Nessa segunda hipótese, o filtro por nome é aplicado no navegador depois do recebimento dos resultados.</p>
+  <p>Por isso, o usuário deve utilizar sua própria Conta Google e não compartilhar com terceiros os resultados exibidos. O acesso efetivo também depende das permissões do projeto Apps Script, da planilha e dos serviços Google utilizados. A configuração de publicação do aplicativo, isoladamente, não deve ser entendida como garantia de confidencialidade: a instituição deve revisar periodicamente as permissões e a correspondência entre e-mails e registros.</p>
 
-<p>
-  Para realizar a autenticação e localizar os registros correspondentes,
-  o aplicativo utiliza o endereço de e-mail associado à Conta Google
-  utilizada pelo usuário.
-</p>
+  <h2>6. Base legal</h2>
+  <p>O tratamento deverá ocorrer com fundamento nas hipóteses legais aplicáveis da Lei nº 13.709/2018 (Lei Geral de Proteção de Dados Pessoais — LGPD), considerando a natureza pública da instituição, a execução de suas atribuições administrativas e a finalidade de acompanhamento de solicitações de auxílio financeiro. A definição e o registro da base legal específica competem à UFF, na condição de controladora, conforme o contexto institucional de cada operação.</p>
 
-<p>
-  Também são consultadas informações relacionadas às solicitações
-  de auxílio financeiro, conforme os registros mantidos nas planilhas
-  institucionais utilizadas pela PROPPI/UFF.
-</p>
+  <h2>7. Compartilhamento e operadores</h2>
+  <p>O aplicativo utiliza serviços do Google, especialmente Google Apps Script, Google Sheets e os mecanismos de autenticação associados à Conta Google. O processamento técnico necessário à hospedagem, execução e armazenamento pode envolver a infraestrutura do Google, nos termos dos serviços e contratos aplicáveis.</p>
+  <p>O código examinado não contém integração própria com plataformas de publicidade, ferramentas de analytics, APIs de inteligência artificial generativa ou serviços externos de chatbot. As respostas do assistente virtual são textos previamente definidos no próprio código.</p>
+  <p>O compartilhamento institucional de informações com unidades competentes poderá ocorrer quando necessário à gestão, fiscalização, execução orçamentária, pagamento, prestação de contas ou cumprimento de obrigações legais, observadas as normas aplicáveis e os controles de acesso institucionais.</p>
 
-<h2>3. Finalidade do tratamento</h2>
+  <h2>8. Registro de consultas e segurança</h2>
+  <p>O código implementa um controle de frequência por endereço de e-mail: até 50 consultas em uma janela de 600 segundos. A contagem é mantida temporariamente no CacheService do Google Apps Script. Esse mecanismo é um controle de limitação de requisições, não um histórico permanente de atividades.</p>
+  <p>O projeto utiliza os serviços Google e as permissões OAuth declaradas no manifesto para identificar o e-mail e acessar planilhas. A segurança também depende da configuração da conta, das permissões da planilha, das configurações de implantação e dos controles oferecidos pelos provedores de infraestrutura.</p>
+  <p>Nenhum sistema pode garantir segurança absoluta. A UFF deve manter medidas técnicas e administrativas adequadas, revisar permissões e tratar incidentes conforme a legislação e os procedimentos institucionais. Esta Política não afirma a existência de logs permanentes, criptografia adicional ou mecanismos de auditoria que não estejam demonstrados no código analisado.</p>
 
-<p>Os dados são utilizados exclusivamente para:</p>
+  <h2>9. Retenção e eliminação</h2>
+  <p>O aplicativo não implementa rotina própria de eliminação ou prazo autônomo de retenção dos registros da planilha. Os dados permanecem na base institucional conforme as regras de gestão documental, arquivo público, prestação de contas, obrigações legais e políticas de retenção aplicáveis à UFF.</p>
+  <p>A contagem temporária de consultas utiliza o CacheService, com expiração configurada para 600 segundos, sujeita ao funcionamento e às regras da plataforma Google.</p>
 
-<ul>
-  <li>Identificar e autenticar o usuário;</li>
-  <li>Localizar registros associados ao endereço de e-mail informado
-      na solicitação de auxílio;</li>
-  <li>Apresentar informações sobre a situação da solicitação;</li>
-  <li>Proteger o aplicativo contra acessos e consultas indevidos.</li>
-</ul>
+  <h2>10. Direitos dos titulares</h2>
+  <p>Nos termos da LGPD, o titular pode solicitar, conforme aplicável e observadas as hipóteses legais de tratamento pelo poder público:</p>
+  <ul>
+    <li>confirmação da existência de tratamento e acesso aos dados;</li>
+    <li>correção de dados incompletos, inexatos ou desatualizados;</li>
+    <li>informações sobre compartilhamento e tratamento;</li>
+    <li>anonimização, bloqueio ou eliminação quando cabíveis;</li>
+    <li>demais direitos previstos na legislação.</li>
+  </ul>
+  <p>Os pedidos devem ser encaminhados pelos canais oficiais da UFF para proteção de dados pessoais. A correção de informações de auxílio também poderá exigir solicitação à unidade responsável pelo processo administrativo. Alguns dados poderão ser mantidos quando houver obrigação legal, regulatória, arquivística ou necessidade legítima da Administração Pública.</p>
 
-<h2>4. Armazenamento e compartilhamento</h2>
+  <h2>11. Cookies e tecnologias semelhantes</h2>
+  <p>O código fornecido não implementa cookies próprios de publicidade ou rastreamento. O funcionamento do acesso pode depender de cookies, armazenamento ou tecnologias de sessão utilizados pelo Google para autenticação e prestação dos serviços. Para detalhes sobre essas tecnologias, consulte as políticas do Google.</p>
 
-<p>
-  O aplicativo utiliza os serviços Google Apps Script e Google Sheets
-  para executar suas funcionalidades e consultar os registros
-  institucionais.
-</p>
+  <h2>12. Chatbot informativo</h2>
+  <p>O assistente virtual apresenta respostas predefinidas sobre dúvidas frequentes. No código analisado, as mensagens selecionadas pelo usuário são processadas no navegador e comparadas com um conjunto fixo de respostas. Não foi identificada transmissão dessas mensagens a um serviço externo de inteligência artificial.</p>
+  <p>As respostas têm caráter informativo e não substituem instruções normativas, decisões administrativas, orientações oficiais da coordenação ou análise individual do processo.</p>
 
-<p>
-  Os dados não são utilizados para publicidade ou comercialização.
-  O tratamento ocorre no contexto da finalidade administrativa
-  do aplicativo e dos serviços tecnológicos utilizados em sua execução.
-</p>
+  <h2>13. Alterações desta Política</h2>
+  <p>Esta Política poderá ser atualizada para refletir mudanças no funcionamento do sistema, na infraestrutura, nas práticas de tratamento ou nas exigências legais. A versão vigente deverá ser disponibilizada em local acessível aos usuários, com indicação da data de atualização.</p>
 
-<h2>5. Segurança</h2>
+  <h2>14. Legislação aplicável</h2>
+  <p>Aplicam-se a Constituição Federal, a Lei nº 13.709/2018 (LGPD), a Lei nº 12.527/2011 (Lei de Acesso à Informação), a legislação de processo administrativo e gestão documental pertinente, além das normas institucionais da UFF.</p>
 
-<p>
-  São adotadas medidas técnicas e administrativas destinadas a
-  proteger os dados contra acessos não autorizados, perda,
-  alteração ou divulgação indevida.
-</p>
-
-<h2>6. Direitos dos titulares</h2>
-
-<p>
-  O usuário pode solicitar informações e esclarecimentos sobre
-  o tratamento de seus dados pessoais por meio do endereço:
-  <a href="mailto:compras.proppi@id.uff.br">
-    compras.proppi@id.uff.br
-  </a>.
-</p>
-
-<p>
-  Eventuais solicitações de correção ou exclusão serão analisadas
-  considerando a legislação aplicável e as obrigações institucionais
-  de conservação de documentos e registros administrativos.
-</p>
-
-<h2>7. Alterações nesta política</h2>
-
-<p>
-  Esta política poderá ser atualizada para refletir alterações
-  nas funcionalidades do aplicativo ou nas práticas de tratamento
-  de dados pessoais.
-</p>
-
-<p><em>Última atualização: dezembro de 2026.</em></p>
-
+  <footer>
+    <p><strong>Documento institucional:</strong> esta minuta foi elaborada a partir do código-fonte fornecido. Antes da publicação, a UFF deve validar a identificação formal da controladora, o canal do Encarregado, a base legal específica, os prazos de retenção e os procedimentos para exercício de direitos.</p>
+  </footer>
+</article>
+</main>
 </body>
 </html>
